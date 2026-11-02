@@ -6,10 +6,12 @@ Submitted on **2026-09-29** as
 found two file-safety blockers, which were fixed and the submission re-run for
 a fresh validation + review (see "Review round" below).
 
-Status: **review in progress, not yet listed.** This file is the only place that says so —
-the README deliberately says nothing about marketplace status, so a reader's first
-impression of the plugin is the plugin rather than its distribution. Nothing in
-this repository claims the plugin is listed.
+Status: **listed on 2026-10-01** as
+<https://omarchyplugins.com/plugin.html?id=petealeon.router> at commit
+`a84a2f4` (v1.4.3), verification method `maintainer-reviewed`. This file is the
+only place that tracks marketplace status — the README deliberately says nothing
+about it, so a reader's first impression of the plugin is the plugin rather than
+its distribution.
 
 ## Checklist (all must be true before submitting)
 
@@ -159,6 +161,18 @@ when each pattern is reintroduced.
 After each fix round the `v1.4.3` tag was moved onto the fixed tree (no
 version bump — still pre-publication) and the issue was re-edited to re-run
 validation on the new commit; then a maintainer approves and lists it.
+
+## Updates
+
+### v1.4.4 (2026-11-02)
+
+- Fixed the panel opening on the opposite side of the screen after Omarchy 4.5
+  changed the bar surface to span the whole monitor (see `CHANGELOG.md`).
+- Submitted through the same verification form, choosing **Verify and publish a
+  newer upstream commit** with the full `v1.4.4` commit SHA. The listed v1.4.3
+  snapshot stays live until the new commit passes compatibility validation, the
+  Automated Security Baseline review, and promotion.
+- `v1.4.3` is a published snapshot: its tag is not moved again.
 
 ## After submitting
 

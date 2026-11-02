@@ -3,6 +3,20 @@
 All notable changes to `petealeon.router` are documented here. SemVer; releases are
 tagged `vX.Y.Z`.
 
+## [1.4.4] - 2026-11-02
+
+The panel follows the bar again after Omarchy 4.5 changed the bar's surface
+geometry.
+
+### Fixed
+- **The panel opened on the opposite side of the screen from the bar.** Omarchy
+  4.5 changed the bar's layer-shell window to span the whole monitor, with only
+  the strip painted at its anchored edge. The panel's custom corner anchoring
+  used `barH`/`barW` — the window size — for the perpendicular offset, so a top
+  bar pushed the card to the bottom edge (and the other three edges inverted the
+  same way). It now uses `KeyboardPanel`'s `barThickness`, the strip's actual
+  thickness, with the old window size retained as a fallback for older shells.
+
 ## [1.4.3] - 2026-09-29
 
 Keyboard routing you can see, output rows that follow the mouse, and a README

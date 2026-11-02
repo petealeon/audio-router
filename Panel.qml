@@ -36,12 +36,14 @@ Panel {
 
   // Top-left of the card in screen coordinates, replacing cardOrigin.
   // Perpendicular axis (away from the bar) keeps KeyboardPanel's rule: the
-  // bar occupies that edge, so the card sits a `gap` clear of it. Parallel
-  // axis (along the bar) is flush with the screen end nearest the icon, so a
-  // widget sitting at the end of its section opens in that section's corner
-  // rather than wherever the icon happens to be. Inside the deadzone the
-  // shell's icon-centred placement is kept, which is the right reading for a
-  // centre-section widget where "flush" has no meaningful answer.
+  // bar occupies that edge, so the card sits a `gap` clear of it. Use
+  // panel.barThickness (the strip thickness) rather than the full bar window
+  // size, since Omarchy 4.5 spans the window across the whole screen.
+  // Parallel axis (along the bar) is flush with the screen end nearest the
+  // icon, so a widget sitting at the end of its section opens in that
+  // section's corner rather than wherever the icon happens to be. Inside the
+  // deadzone the shell's icon-centred placement is kept, which is the right
+  // reading for a centre-section widget where "flush" has no meaningful answer.
   //
   // Everything read here is reactive: anchorScreenPos is a shell binding fed by
   // a TransformWatcher, so dragging the entry to another section re-derives
@@ -55,13 +57,16 @@ Panel {
     var gap = panel.gap
     var pos = panel.barPos
     var verticalBar = pos === "left" || pos === "right"
+    var thickness = panel.barThickness !== undefined
+      ? panel.barThickness
+      : (verticalBar ? (panel.barW || 0) : (panel.barH || 0))
     var x = 0
     var y = 0
 
-    if (pos === "top") y = panel.barH + gap
-    else if (pos === "bottom") y = sh - panel.barH - h - gap
-    else if (pos === "left") x = panel.barW + gap
-    else x = sw - panel.barW - w - gap
+    if (pos === "top") y = thickness + gap
+    else if (pos === "bottom") y = sh - thickness - h - gap
+    else if (pos === "left") x = thickness + gap
+    else x = sw - thickness - w - gap
 
     var extent = verticalBar ? sh : sw
     var centre = verticalBar

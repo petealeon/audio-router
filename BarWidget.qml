@@ -6,7 +6,7 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "petealeon.router"
-  property string version: "1.4.4"
+  property string version: "1.4.5"
 
   // Watcher health, surfaced to Panel.qml through the injected hostWidget
   // reference. A crashed watcher loses rule re-assertion silently, so the
@@ -175,8 +175,14 @@ BarWidget {
   }
 
   visible: panelLoader.item && panelLoader.item.label !== ""
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // The host injects `vertical`, `barSize` and `fixedEdge` (see BarWidget).
+  // On a horizontal bar the icon button owns the width and the bar the height;
+  // on a left/right bar the bar supplies the width and the button supplies the
+  // square slot's height. fixedEdge only pins the edge a growing slot grows
+  // away from, and this icon-only slot never grows, so the glyph stays centred
+  // in either orientation.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()

@@ -7,11 +7,11 @@ found two file-safety blockers, which were fixed and the submission re-run for
 a fresh validation + review (see "Review round" below).
 
 Status: **listed on 2026-10-01** as
-<https://omarchyplugins.com/plugin.html?id=petealeon.router> at commit
-`a84a2f4` (v1.4.3), verification method `maintainer-reviewed`. This file is the
-only place that tracks marketplace status — the README deliberately says nothing
-about it, so a reader's first impression of the plugin is the plugin rather than
-its distribution.
+<https://omarchyplugins.com/plugin.html?id=petealeon.router>, now serving
+**v1.4.4** at commit `1dc88a4`, verification method `maintainer-reviewed`.
+This file is the only place that tracks marketplace status — the README
+deliberately says nothing about it, so a reader's first impression of the
+plugin is the plugin rather than its distribution.
 
 ## Checklist (all must be true before submitting)
 
@@ -173,6 +173,22 @@ validation on the new commit; then a maintainer approves and lists it.
   snapshot stays live until the new commit passes compatibility validation, the
   Automated Security Baseline review, and promotion.
 - `v1.4.3` is a published snapshot: its tag is not moved again.
+
+### v1.4.5 (2026-12-07)
+
+- Fixed the v1.4.4 snapshot's two Omarchy 4.5 / 4.6 compatibility findings:
+  `Panel.qml` now qualifies every theme colour as `Commons.Color.*` so Qt 6.12
+  cannot shadow it (`qt612-unqualified-color`), and `BarWidget.qml` handles
+  vertical bars via `root.vertical` / `root.barSize`
+  (`bar-widget-no-vertical-support`). See `CHANGELOG.md`.
+- The marketplace's published static checker (<https://plugins.omarchy.org/publish>)
+  reports **compatible — 0 errors, 0 warnings** for this tree, where the v1.4.4
+  snapshot reported 1 error + 1 warning.
+- Submitted through the same verification form, choosing **Verify and publish a
+  newer upstream commit** with the full `v1.4.5` commit SHA. The listed v1.4.4
+  snapshot stays live until the new commit passes compatibility validation, the
+  Automated Security Baseline review, and promotion.
+- `v1.4.4` is a published snapshot: its tag is not moved again.
 
 ## After submitting
 

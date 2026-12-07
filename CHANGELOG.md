@@ -3,6 +3,26 @@
 All notable changes to `petealeon.router` are documented here. SemVer; releases are
 tagged `vX.Y.Z`.
 
+## [1.4.5] - 2026-12-07
+
+Clean on Omarchy 4.5 / 4.6 (Qt 6.12), on horizontal and vertical bars.
+
+### Fixed
+- **Qt 6.12's own `QtQuick.Color` type shadowed the theme's `Color` singleton.**
+  Every bare `Color.*` reference in `Panel.qml` is now qualified as
+  `Commons.Color.*`, so accents and foreground roles resolve to the Omarchy
+  theme instead of the Qt type. The panel's colour helpers no longer risk
+  becoming transparent or default-coloured. This clears the marketplace
+  compatibility error `qt612-unqualified-color` reported against v1.4.4.
+- **The bar slot had no vertical-bar layout.** `BarWidget.qml` now checks
+  `root.vertical`: on a left/right bar the bar supplies the slot's width and
+  the icon button supplies its height, while horizontal bars keep the previous
+  button-width / bar-height sizing. This clears the marketplace warning
+  `bar-widget-no-vertical-support`.
+
+The selftest source guard that pins the theme-accent expression was updated to
+the qualified form, so the regression check still holds.
+
 ## [1.4.4] - 2026-11-02
 
 The panel follows the bar again after Omarchy 4.5 changed the bar's surface

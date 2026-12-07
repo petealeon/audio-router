@@ -2737,13 +2737,14 @@ Client #13
               bool(re.search(r"if\s*\(\s*root\._repaintQueued\s*\)\s*return", qml_fn("repaintPatch"))),
               True)
         # Row highlights. The fills are washes of the theme accent, read off a
-        # real color (Color.accent), not the string-typed `accent` property:
+        # real color (Commons.Color.accent), not the string-typed `accent`
+        # property:
         # .r/.g/.b on a JS string are all undefined, so the old Qt.rgba call
         # collapsed to transparent black and the highlight was invisible on
         # every theme. Guards below pin both halves: the sources feed the
         # two-tier fills, and no row may read the bare string's channels.
         check("row highlights are washes of the theme accent, not a string",
-              "Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b" in panel_src, True)
+              "Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b" in panel_src, True)
         check("and the filled rows never read the string-typed accent channels",
               "Qt.rgba(root.accent.r" in panel_src, False)
         check("hover/cursor and selected rows use distinct tiers",

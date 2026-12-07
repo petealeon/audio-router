@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -181,8 +182,8 @@ Panel {
 
   // ------------------------------------------------------------------ state
 
-  property color accent: Color.accent
-  readonly property color textColor: root.bar ? root.bar.foreground : Color.popups.text
+  property color accent: Commons.Color.accent
+  readonly property color textColor: root.bar ? root.bar.foreground : Commons.Color.popups.text
 
   // Effective watcher state as seen by the header's on/off switch: `on` only
   // when the watcher is both enabled by intent and actually alive. A watcher
@@ -198,8 +199,8 @@ Panel {
 
   // Omarchy theme roles: accent = "your routes" highlight, foreground =
   // system routes (neutral). Both re-evaluate live when the theme swaps.
-  readonly property color userRouteColor: Color.accent
-  readonly property color standardRouteColor: Color.foreground
+  readonly property color userRouteColor: Commons.Color.accent
+  readonly property color standardRouteColor: Commons.Color.foreground
 
   // Row highlight fills for the patchbay grid, derived from the theme's accent
   // (not literally "accent" the property, which is a string): a wash of the
@@ -209,13 +210,13 @@ Panel {
   // borderSpec is resolved per-state by ThemeSurface/BorderSurface; for the
   // plain rounded Rectangle here, the selected border is an accent hairline.
   readonly property color rowHoverFill: root.bar
-    ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.22)
+    ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.22)
     : "transparent"
   readonly property color rowSelectedFill: root.bar
-    ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.38)
+    ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.38)
     : "transparent"
   readonly property color rowSelectedBorder: root.bar
-    ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.8)
+    ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.8)
     : "transparent"
 
   function lineColor(style) {
